@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTradeHub | Buy & Sell Cars Online</title>
+    <meta name="description" content="AutoTradeHub - Your trusted platform for buying and selling cars online. Find the best deals on new and used vehicles.">
+    <meta name="keywords" content="cars, trading, buy cars, sell cars, used cars, new cars, car dealership">
+    <meta name="author" content="John Smith">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1e40af", // Blue
+                        secondary: "#3b82f6", // Lighter Blue
+                        accent: "#f59e0b", // Amber
+                        dark: "#1f2937", // Dark Grey
+                        light: "#f8fafc", // Light Grey
+                        success: "#10b981", // Green
+                        warning: "#f59e0b", // Amber
+                        danger: "#ef4444", // Red
+                        grey: {
+                            50: "#f9fafb",
+                            100: "#f3f4f6",
+                            200: "#e5e7eb",
+                            300: "#d1d5db",
+                            400: "#9ca3af",
+                            500: "#6b7280",
+                            600: "#4b5563",
+                            700: "#374151",
+                            800: "#1f2937",
+                            900: "#111827"
+                        },
+                        blue: {
+                            50: "#eff6ff",
+                            100: "#dbeafe",
+                            200: "#bfdbfe",
+                            300: "#93c5fd",
+                            400: "#60a5fa",
+                            500: "#3b82f6",
+                            600: "#2563eb",
+                            700: "#1d4ed8",
+                            800: "#1e40af",
+                            900: "#1e3a8a"
+                        }
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        'heading': ['Poppins', 'system-ui', '-apple-system', 'sans-serif']
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'slide-left': 'slideLeft 0.8s ease-out',
+                        'slide-right': 'slideRight 0.8s ease-out',
+                        'scale-up': 'scaleUp 0.6s ease-out',
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                        'bounce-in': 'bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+                        'rotate-3d': 'rotate3d 20s linear infinite',
+                        'shimmer': 'shimmer 2s infinite linear',
+                        'wave': 'wave 1.5s ease-in-out infinite',
+                        'drive-in': 'driveIn 1s ease-out',
+                        'engine-start': 'engineStart 0.5s ease-out',
+                        'tyre-spin': 'tyreSpin 2s linear infinite',
+                        'car-bounce': 'carBounce 2s ease-in-out infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(40px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        slideLeft: {
+                            '0%': { transform: 'translateX(40px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        slideRight: {
+                            '0%': { transform: 'translateX(-40px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        scaleUp: {
+                            '0%': { transform: 'scale(0.9)', opacity: '0' },
+                            '100%': { transform: 'scale(1)', opacity: '1' }
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { 
+                                boxShadow: '0 0 20px rgba(30, 64, 175, 0.3)',
+                                transform: 'scale(1)'
+                            },
+                            '50%': { 
+                                boxShadow: '0 0 40px rgba(30, 64, 175, 0.6)',
+                                transform: 'scale(1.05)'
+                            }
+                        },
+                        bounceIn: {
+                            '0%': { 
+                                transform: 'scale(0.3)',
+                                opacity: '0'
+                            },
+                            '50%': { 
+                                transform: 'scale(1.05)'
+                            },
+                            '70%': { 
+                                transform: 'scale(0.9)'
+                            },
+                            '100%': { 
+                                transform: 'scale(1)',
+                                opacity: '1'
+                            }
+                        },
+                        rotate3d: {
+                            '0%': { transform: 'rotateY(0deg)' },
+                            '100%': { transform: 'rotateY(360deg)' }
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-1000px 0' },
+                            '100%': { backgroundPosition: '1000px 0' }
+                        },
+                        wave: {
+                            '0%, 100%': { transform: 'rotate(0deg)' },
+                            '25%': { transform: 'rotate(5deg)' },
+                            '75%': { transform: 'rotate(-5deg)' }
+                        },
+                        driveIn: {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(0)' }
+                        },
+                        engineStart: {
+                            '0%, 100%': { transform: 'scale(1)' },
+                            '50%': { transform: 'scale(1.1)' }
+                        },
+                        tyreSpin: {
+                            '0%': { transform: 'rotate(0deg)' },
+                            '100%': { transform: 'rotate(360deg)' }
+                        },
+                        carBounce: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #f8fafc 0%, #e5e7eb 100%);
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px -12px rgba(30, 64, 175, 0.25);
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: linear-gradient(90deg, #1e40af, #3b82f6);
+            transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .shimmer-button {
+            background: linear-gradient(90deg, #1e40af 0%, #3b82f6 50%, #1e40af 100%);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(90deg, #1e40af, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hover-3d {
+            transition: transform 0.5s ease;
+        }
+        
+        .hover-3d:hover {
+            transform: perspective(1000px) rotateY(10deg) rotateX(5deg);
+        }
+        
+        .pulse-ring {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        .stagger-animation > * {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideUp 0.6s ease forwards;
+        }
+        
+        .stagger-animation > *:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-animation > *:nth-child(2) { animation-delay: 0.2s; }
+        .stagger-animation > *:nth-child(3) { animation-delay: 0.3s; }
+        .stagger-animation > *:nth-child(4) { animation-delay: 0.4s; }
+        .stagger-animation > *:nth-child(5) { animation-delay: 0.5s; }
+        
+        .scroll-indicator {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .price-tag {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .price-tag::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .price-tag:hover::before {
+            left: 100%;
+        }
+        
+        .car-card {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .car-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1e40af, #3b82f6);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .car-card:hover::before {
+            transform: translateX(0);
+        }
+        
+        .tyre-animation {
+            position: relative;
+        }
+        
+        .tyre-animation::after {
+            content: '⚫';
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 20px;
+            animation: tyreSpin 2s linear infinite;
+        }
+        
+        .engine-animation:hover {
+            animation: engineStart 0.5s ease-out;
+        }
+        
+        .road-line {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .road-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #f59e0b, transparent);
+            animation: driveIn 1s linear infinite;
+        }
+        
+        .section-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #e5e7eb 100%);
+        }
+        
+        .grey-section {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+        }
+        
+        .blue-section {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+        }
+        
+        .dark-section {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+        }
+        
+        .car-image {
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        
+        .owner-badge {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .owner-badge::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .owner-badge:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-grey-50 to-grey-100 font-sans text-grey-800">
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-lg">
+        <nav class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo with Car Animation -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center pulse-ring animate-car-bounce">
+                        <i class="fas fa-car text-white text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-bold text-grey-800 animate-slide-right">Auto<span class="text-primary">Trade</span>Hub</span>
+                        <p class="text-xs text-grey-500">Drive Your Dreams</p>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-8 stagger-animation">
+                    <a href="#home" class="nav-link text-grey-600 hover:text-primary transition-all duration-300">Home</a>
+                    <a href="#inventory" class="nav-link text-grey-600 hover:text-primary transition-all duration-300">Inventory</a>
+                    <a href="#sell-car" class="nav-link text-grey-600 hover:text-primary transition-all duration-300">Sell Your Car</a>
+                    <a href="#services" class="nav-link text-grey-600 hover:text-primary transition-all duration-300">Services</a>
+                    <a href="#about" class="nav-link text-grey-600 hover:text-primary transition-all duration-300">About</a>
+                    <a href="#contact" class="nav-link text-grey-600 hover:text-primary transition-all duration-300">Contact</a>
+                </div>
+                
+                <!-- User Actions with Owner Name -->
+                <div class="hidden lg:flex items-center space-x-4 animate-scale-up">
+                    <div class="relative group">
+                        <button class="flex items-center space-x-2 text-grey-600 hover:text-primary transition-all duration-300">
+                            <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center">
+                                <i class="fas fa-user text-primary"></i>
+                            </div>
+                            <div class="text-left">
+                                <p class="text-sm font-medium">Welcome</p>
+                                <p class="text-primary font-semibold">John Smith</p>
+                            </div>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0">
+                            <a href="#owner-profile" class="block px-4 py-2 text-grey-700 hover:bg-grey-100 hover:text-primary">Owner Profile</a>
+                            <a href="#my-listings" class="block px-4 py-2 text-grey-700 hover:bg-grey-100 hover:text-primary">My Listings</a>
+                            <a href="#messages" class="block px-4 py-2 text-grey-700 hover:bg-grey-100 hover:text-primary">Messages</a>
+                            <div class="border-t my-2"></div>
+                            <a href="#settings" class="block px-4 py-2 text-grey-700 hover:bg-grey-100 hover:text-primary">Settings</a>
+                            <a href="#logout" class="block px-4 py-2 text-grey-700 hover:bg-grey-100 hover:text-primary">Logout</a>
+                        </div>
+                    </div>
+                    <button onclick="handleWishlist()" class="text-grey-600 hover:text-primary transition-all duration-300 relative">
+                        <i class="fas fa-heart text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-primary text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">3</span>
+                    </button>
+                    <button onclick="handleGetStarted()" class="shimmer-button text-white px-6 py-3 rounded-lg hover:shadow-lg transition-all duration-300 font-medium">
+                        List Your Car
+                    </button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="lg:hidden text-grey-600 hover:text-primary transition-transform duration-300 hover:rotate-90">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-4 space-y-4 animate-slide-up">
+                <a href="#home" class="block text-grey-600 hover:text-primary transition-all duration-300 hover:pl-4">Home</a>
+                <a href="#inventory" class="block text-grey-600 hover:text-primary transition-all duration-300 hover:pl-4">Inventory</a>
+                <a href="#sell-car" class="block text-grey-600 hover:text-primary transition-all duration-300 hover:pl-4">Sell Your Car</a>
+                <a href="#services" class="block text-grey-600 hover:text-primary transition-all duration-300 hover:pl-4">Services</a>
+                <a href="#about" class="block text-grey-600 hover:text-primary transition-all duration-300 hover:pl-4">About</a>
+                <a href="#contact" class="block text-grey-600 hover:text-primary transition-all duration-300 hover:pl-4">Contact</a>
+                <div class="pt-4 border-t">
+                    <div class="mb-4 p-3 bg-grey-50 rounded-lg">
+                        <p class="text-sm text-grey-500">Logged in as</p>
+                        <p class="font-semibold text-primary">John Smith</p>
+                    </div>
+                    <button onclick="handleLogin()" class="w-full bg-grey-100 text-grey-800 px-6 py-3 rounded-lg hover:bg-grey-200 transition-all duration-300 mb-2">
+                        <i class="fas fa-user-circle mr-2"></i> My Account
+                    </button>
+                    <button onclick="handleGetStarted()" class="w-full shimmer-button text-white px-6 py-3 rounded-lg hover:shadow-lg transition-all duration-300">
+                        List Your Car
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section id="home" class="hero-gradient text-white py-20 md:py-32 relative overflow-hidden">
+            <!-- Animated Road Lines -->
+            <div class="absolute bottom-0 left-0 right-0 h-20 bg-grey-800/30 road-line"></div>
+            
+            <!-- Floating Car Elements -->
+            <div class="absolute top-10 left-10 w-16 h-16 bg-white/10 rounded-full floating-element">
+                <i class="fas fa-car text-white/30 text-2xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+            </div>
+            <div class="absolute bottom-20 right-10 w-24 h-24 bg-white/5 rounded-full floating-element" style="animation-delay: 1s;">
+                <i class="fas fa-tachometer-alt text-white/20 text-3xl absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></i>
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-10">
+                <div class="max-w-4xl mx-auto text-center">
+                    <div class="mb-8 animate-slide-up">
+                        <div class="inline-flex items-center bg-white/10 backdrop-blur-sm rounded-full px-6 py-2 mb-4">
+                            <i class="fas fa-crown text-yellow-400 mr-2"></i>
+                            <span class="text-sm">Founded & Managed by <span class="font-bold text-white">John Smith</span></span>
+                        </div>
+                    </div>
+                    
+                    <h1 class="text-4xl md:text-6xl font-bold mb-6 font-heading animate-slide-up">
+                        Find Your <span class="text-gradient">Dream Car</span> Today
+                    </h1>
+                    <p class="text-xl mb-8 text-grey-100 animate-slide-up" style="animation-delay: 0.2s;">
+                        Buy, sell, or trade cars with confidence. Thousands of verified vehicles from trusted sellers.
+                    </p>
+                    
+                    <!-- Search Bar -->
+                    <div class="max-w-3xl mx-auto bg-white rounded-lg p-2 shadow-xl animate-scale-up" style="animation-delay: 0.4s;">
+                        <div class="flex flex-col md:flex-row gap-2">
+                            <input 
+                                type="text" 
+                                placeholder="Search by make, model, or keyword"
+                                class="flex-grow px-4 py-3 rounded-lg border-none focus:outline-none text-grey-800"
+                            />
+                            <select class="px-4 py-3 rounded-lg border-none bg-grey-100 focus:outline-none text-grey-800">
+                                <option value="">All Makes</option>
+                                <option value="toyota">Toyota</option>
+                                <option value="honda">Honda</option>
+                                <option value="bmw">BMW</option>
+                                <option value="mercedes">Mercedes</option>
+                                <option value="audi">Audi</option>
+                            </select>
+                            <select class="px-4 py-3 rounded-lg border-none bg-grey-100 focus:outline-none text-grey-800">
+                                <option value="">Price Range</option>
+                                <option value="0-10000">Under $10,000</option>
+                                <option value="10000-25000">$10,000 - $25,000</option>
+                                <option value="25000-50000">$25,000 - $50,000</option>
+                                <option value="50000+">Over $50,000</option>
+                            </select>
+                            <button class="bg-primary text-white px-8 py-3 rounded-lg hover:bg-blue-700 transition-all duration-300 font-semibold hover:scale-105">
+                                <i class="fas fa-search mr-2"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12 stagger-animation">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold mb-2 animate-count" data-count="5000">0</div>
+                            <div class="text-grey-300">Cars Available</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold mb-2 animate-count" data-count="98">0</div>
+                            <div class="text-grey-300">Satisfaction Rate</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold mb-2 animate-count" data-count="250">0</div>
+                            <div class="text-grey-300">Trusted Dealers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold mb-2 animate-count" data-count="24">0</div>
+                            <div class="text-grey-300">Hour Support</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section with Owner Info -->
+        <section id="about" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="animate-slide-left">
+                        <div class="mb-6">
+                            <span class="inline-block bg-primary text-white px-4 py-1 rounded-full text-sm font-semibold mb-4">About Us</span>
+                            <h2 class="text-3xl md:text-4xl font-bold mb-6 font-heading">Meet the Founder</h2>
+                        </div>
+                        
+                        <div class="owner-badge bg-gradient-to-r from-primary to-secondary text-white p-6 rounded-lg mb-8">
+                            <div class="flex items-center mb-4">
+                                <div class="w-20 h-20 bg-white rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-user text-primary text-3xl"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold">John Smith</h3>
+                                    <p class="text-white/80">Founder & CEO</p>
+                                </div>
+                            </div>
+                            <p class="mb-4">
+                                With over 15 years of experience in the automotive industry, John founded AutoTradeHub with a simple mission: to make car buying and selling transparent, fair, and hassle-free for everyone.
+                            </p>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-all duration-300">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-all duration-300">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center hover:bg-white/30 transition-all duration-300">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-award text-primary"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Industry Expertise</h4>
+                                    <p class="text-grey-600">15+ years of automotive industry experience</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-success bg-opacity-10 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-handshake text-success"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Customer First</h4>
+                                    <p class="text-grey-600">Dedicated to providing exceptional customer service</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-warning bg-opacity-10 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-shield-alt text-warning"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Trust & Transparency</h4>
+                                    <p class="text-grey-600">Committed to honest and transparent transactions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="animate-slide-right">
+                        <div class="bg-grey-50 p-8 rounded-lg">
+                            <h3 class="text-2xl font-bold mb-6 font-heading">Our Story</h3>
+                            <p class="text-grey-600 mb-6">
+                                AutoTradeHub was founded in 2010 by John Smith with a vision to revolutionize the car trading industry. What started as a small local dealership has grown into one of the most trusted online car trading platforms in the country.
+                            </p>
+                            <p class="text-grey-600 mb-6">
+                                Under John's leadership, we've helped over 50,000 customers find their perfect vehicles and have facilitated over $500 million in car transactions. Our commitment to quality, transparency, and customer satisfaction has earned us numerous industry awards and recognition.
+                            </p>
+                            
+                            <div class="grid grid-cols-2 gap-6 mb-8">
+                                <div class="text-center p-4 bg-white rounded-lg">
+                                    <div class="text-3xl font-bold text-primary mb-2">50K+</div>
+                                    <div class="text-grey-600">Happy Customers</div>
+                                </div>
+                                <div class="text-center p-4 bg-white rounded-lg">
+                                    <div class="text-3xl font-bold text-primary mb-2">$500M+</div>
+                                    <div class="text-grey-600">In Transactions</div>
+                                </div>
+                            </div>
+                            
+                            <button onclick="viewOwnerProfile()" class="w-full bg-primary text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-all duration-300 font-semibold hover:scale-105">
+                                <i class="fas fa-user mr-2"></i> View Full Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Cars -->
+        <section id="inventory" class="py-20 grey-section">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 font-heading animate-slide-up">Featured Cars</h2>
+                    <p class="text-grey-600 max-w-2xl mx-auto animate-slide-up" style="animation-delay: 0.1s;">
+                        Discover our handpicked selection of premium vehicles
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 stagger-animation">
+                    <!-- Car 1 - BMW M5 -->
+                    <div class="car-card bg-white rounded-lg shadow-lg overflow-hidden hover-3d">
+                        <div class="relative overflow-hidden h-64">
+                            <img 
+                                src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" 
+                                alt="2023 BMW M5 Competition" 
+                                class="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
+                                loading="lazy"
+                            />
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-primary text-white px-3 py-1 rounded-full text-sm font-semibold">Featured</span>
+                            </div>
+                            <div class="absolute top-4 right-4">
+                                <button onclick="toggleWishlist(this)" class="w-10 h-10 bg-white rounded-full flex items-center justify-center hover:bg-blue-50 transition-colors duration-300">
+                                    <i class="fas fa-heart text-grey-400 hover:text-primary"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">BMW M5 Competition</h3>
+                                    <p class="text-grey-500 text-sm">2023 • 5,000 mi • Automatic</p>
+                                </div>
+                                <div class="price-tag bg-primary text-white px-4 py-2 rounded-lg">
+                                    <span class="text-2xl font-bold">$89,999</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 mb-6">
+                                <div class="text-center">
+                                    <i class="fas fa-tachometer-alt text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">617 HP</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-gas-pump text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">Petrol</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-cogs text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">AWD</p>
+                                </div>
+                            </div>
+                            <button onclick="viewCarDetails(1)" class="w-full bg-grey-100 text-grey-800 px-6 py-3 rounded-lg hover:bg-primary hover:text-white transition-all duration-300 font-semibold hover:scale-105">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Car 2 - Tesla Model S -->
+                    <div class="car-card bg-white rounded-lg shadow-lg overflow-hidden hover-3d" style="animation-delay: 0.1s;">
+                        <div class="relative overflow-hidden h-64">
+                            <img 
+                                src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" 
+                                alt="2022 Tesla Model S Plaid" 
+                                class="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
+                                loading="lazy"
+                            />
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-success text-white px-3 py-1 rounded-full text-sm font-semibold">Electric</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">Tesla Model S Plaid</h3>
+                                    <p class="text-grey-500 text-sm">2022 • 12,000 mi • Automatic</p>
+                                </div>
+                                <div class="price-tag bg-success text-white px-4 py-2 rounded-lg">
+                                    <span class="text-2xl font-bold">$109,999</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 mb-6">
+                                <div class="text-center">
+                                    <i class="fas fa-bolt text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">1,020 HP</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-charging-station text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">Electric</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-road text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">396 mi</p>
+                                </div>
+                            </div>
+                            <button onclick="viewCarDetails(2)" class="w-full bg-grey-100 text-grey-800 px-6 py-3 rounded-lg hover:bg-success hover:text-white transition-all duration-300 font-semibold hover:scale-105">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Car 3 - Toyota Land Cruiser -->
+                    <div class="car-card bg-white rounded-lg shadow-lg overflow-hidden hover-3d" style="animation-delay: 0.2s;">
+                        <div class="relative overflow-hidden h-64">
+                            <img 
+                                src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" 
+                                alt="2021 Toyota Land Cruiser" 
+                                class="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
+                                loading="lazy"
+                            />
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-warning text-white px-3 py-1 rounded-full text-sm font-semibold">SUV</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">Toyota Land Cruiser</h3>
+                                    <p class="text-grey-500 text-sm">2021 • 25,000 mi • Automatic</p>
+                                </div>
+                                <div class="price-tag bg-warning text-white px-4 py-2 rounded-lg">
+                                    <span class="text-2xl font-bold">$64,999</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 mb-6">
+                                <div class="text-center">
+                                    <i class="fas fa-tachometer-alt text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">381 HP</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-gas-pump text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">Diesel</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-snowflake text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">4x4</p>
+                                </div>
+                            </div>
+                            <button onclick="viewCarDetails(3)" class="w-full bg-grey-100 text-grey-800 px-6 py-3 rounded-lg hover:bg-warning hover:text-white transition-all duration-300 font-semibold hover:scale-105">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Cars -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-8 stagger-animation">
+                    <!-- Car 4 - Mercedes G-Class -->
+                    <div class="car-card bg-white rounded-lg shadow-lg overflow-hidden hover-3d">
+                        <div class="relative overflow-hidden h-64">
+                            <img 
+                                src="https://images.unsplash.com/photo-1563720223485-8d6d5c5c8c8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" 
+                                alt="2022 Mercedes G-Class" 
+                                class="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
+                                loading="lazy"
+                            />
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-primary text-white px-3 py-1 rounded-full text-sm font-semibold">Luxury</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">Mercedes G-Class</h3>
+                                    <p class="text-grey-500 text-sm">2022 • 8,500 mi • Automatic</p>
+                                </div>
+                                <div class="price-tag bg-primary text-white px-4 py-2 rounded-lg">
+                                    <span class="text-2xl font-bold">$129,999</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 mb-6">
+                                <div class="text-center">
+                                    <i class="fas fa-tachometer-alt text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">577 HP</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-gas-pump text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">Petrol</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-snowflake text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">4x4</p>
+                                </div>
+                            </div>
+                            <button onclick="viewCarDetails(4)" class="w-full bg-grey-100 text-grey-800 px-6 py-3 rounded-lg hover:bg-primary hover:text-white transition-all duration-300 font-semibold hover:scale-105">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Car 5 - Porsche 911 -->
+                    <div class="car-card bg-white rounded-lg shadow-lg overflow-hidden hover-3d" style="animation-delay: 0.1s;">
+                        <div class="relative overflow-hidden h-64">
+                            <img 
+                                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" 
+                                alt="2023 Porsche 911 Turbo S" 
+                                class="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
+                                loading="lazy"
+                            />
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-danger text-white px-3 py-1 rounded-full text-sm font-semibold">Sports</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">Porsche 911 Turbo S</h3>
+                                    <p class="text-grey-500 text-sm">2023 • 3,200 mi • Automatic</p>
+                                </div>
+                                <div class="price-tag bg-danger text-white px-4 py-2 rounded-lg">
+                                    <span class="text-2xl font-bold">$189,999</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 mb-6">
+                                <div class="text-center">
+                                    <i class="fas fa-tachometer-alt text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">640 HP</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-gas-pump text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">Petrol</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-tachometer text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">2.6s 0-60</p>
+                                </div>
+                            </div>
+                            <button onclick="viewCarDetails(5)" class="w-full bg-grey-100 text-grey-800 px-6 py-3 rounded-lg hover:bg-danger hover:text-white transition-all duration-300 font-semibold hover:scale-105">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Car 6 - Audi e-tron -->
+                    <div class="car-card bg-white rounded-lg shadow-lg overflow-hidden hover-3d" style="animation-delay: 0.2s;">
+                        <div class="relative overflow-hidden h-64">
+                            <img 
+                                src="https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" 
+                                alt="2023 Audi e-tron GT" 
+                                class="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
+                                loading="lazy"
+                            />
+                            <div class="absolute top-4 left-4">
+                                <span class="bg-success text-white px-3 py-1 rounded-full text-sm font-semibold">Electric</span>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold mb-1">Audi e-tron GT</h3>
+                                    <p class="text-grey-500 text-sm">2023 • 6,800 mi • Automatic</p>
+                                </div>
+                                <div class="price-tag bg-success text-white px-4 py-2 rounded-lg">
+                                    <span class="text-2xl font-bold">$104,999</span>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 mb-6">
+                                <div class="text-center">
+                                    <i class="fas fa-bolt text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">522 HP</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-charging-station text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">Electric</p>
+                                </div>
+                                <div class="text-center">
+                                    <i class="fas fa-road text-grey-400 mb-1"></i>
+                                    <p class="text-sm text-grey-600">238 mi</p>
+                                </div>
+                            </div>
+                            <button onclick="viewCarDetails(6)" class="w-full bg-grey-100 text-grey-800 px-6 py-3 rounded-lg hover:bg-success hover:text-white transition-all duration-300 font-semibold hover:scale-105">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- View All Button -->
+                <div class="text-center mt-12 animate-fade-in">
+                    <button onclick="viewAllCars()" class="bg-grey-800 text-white px-8 py-4 rounded-lg hover:bg-grey-700 transition-all duration-300 font-semibold text-lg hover:scale-105">
+                        View All Inventory <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sell Your Car -->
+        <section id="sell-car" class="py-20 blue-section">
+            <div class="container mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="animate-slide-left">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6 font-heading">Sell Your Car Fast & Easy</h2>
+                        <p class="text-grey-600 mb-8">
+                            Get the best price for your car with our hassle-free selling process. We handle everything from valuation to paperwork.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start card-hover p-4 rounded-lg bg-white">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-lg mr-4 animate-wave">
+                                    <i class="fas fa-car text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Free Valuation</h4>
+                                    <p class="text-grey-600">Get an instant online valuation for your car in minutes.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start card-hover p-4 rounded-lg bg-white">
+                                <div class="bg-success bg-opacity-10 p-3 rounded-lg mr-4 animate-wave" style="animation-delay: 0.2s;">
+                                    <i class="fas fa-search-dollar text-success text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Best Price Guarantee</h4>
+                                    <p class="text-grey-600">We guarantee the best price or we'll pay you the difference.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start card-hover p-4 rounded-lg bg-white">
+                                <div class="bg-warning bg-opacity-10 p-3 rounded-lg mr-4 animate-wave" style="animation-delay: 0.4s;">
+                                    <i class="fas fa-file-contract text-warning text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Paperwork Handled</h4>
+                                    <p class="text-grey-600">We take care of all the paperwork and legal formalities.</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="startSelling()" class="mt-8 shimmer-button text-white px-8 py-4 rounded-lg hover:shadow-lg transition-all duration-300 font-semibold text-lg hover:scale-105">
+                            Start Selling Now
+                        </button>
+                    </div>
+                    
+                    <div class="relative animate-slide-right">
+                        <div class="bg-white p-8 rounded-lg shadow-xl card-hover">
+                            <h3 class="text-2xl font-bold mb-6 font-heading">Get Your Car's Value</h3>
+                            <form id="valuationForm" class="space-y-6">
+                                <div>
+                                    <label class="block text-grey-700 mb-2">Car Make</label>
+                                    <select class="w-full px-4 py-3 rounded-lg border border-grey-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 transition-all duration-300">
+                                        <option value="">Select Make</option>
+                                        <option value="toyota">Toyota</option>
+                                        <option value="honda">Honda</option>
+                                        <option value="bmw">BMW</option>
+                                        <option value="mercedes">Mercedes</option>
+                                        <option value="audi">Audi</option>
+                                        <option value="tesla">Tesla</option>
+                                        <option value="ford">Ford</option>
+                                        <option value="chevrolet">Chevrolet</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-grey-700 mb-2">Model</label>
+                                    <input 
+                                        type="text" 
+                                        class="w-full px-4 py-3 rounded-lg border border-grey-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 transition-all duration-300"
+                                        placeholder="Enter model"
+                                    />
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-grey-700 mb-2">Year</label>
+                                        <select class="w-full px-4 py-3 rounded-lg border border-grey-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 transition-all duration-300">
+                                            <option value="">Select Year</option>
+                                            <option value="2023">2023</option>
+                                            <option value="2022">2022</option>
+                                            <option value="2021">2021</option>
+                                            <option value="2020">2020</option>
+                                            <option value="2019">2019</option>
+                                            <option value="2018">2018</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-grey-700 mb-2">Mileage</label>
+                                        <input 
+                                            type="number" 
+                                            class="w-full px-4 py-3 rounded-lg border border-grey-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 transition-all duration-300"
+                                            placeholder="e.g., 25000"
+                                        />
+                                    </div>
+                                </div>
+                                
+                                <button 
+                                    type="submit"
+                                    class="w-full bg-primary text-white px-6 py-4 rounded-lg hover:bg-blue-700 transition-all duration-300 font-semibold text-lg hover:scale-105"
+                                >
+                                    Get Instant Valuation
+                                </button>
+                            </form>
+                        </div>
+                        
+                        <!-- Floating Car Icon -->
+                        <div class="absolute -top-6 -right-6 w-20 h-20 bg-primary rounded-full flex items-center justify-center floating-element">
+                            <i class="fas fa-dollar-sign text-white text-3xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="services" class="py-20 grey-section">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 font-heading animate-slide-up">Our Services</h2>
+                    <p class="text-grey-600 max-w-2xl mx-auto animate-slide-up" style="animation-delay: 0.1s;">
+                        Comprehensive automotive services to meet all your needs
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 stagger-animation">
+                    <!-- Service 1 -->
+                    <div class="text-center p-8 rounded-lg bg-white card-hover hover-3d">
+                        <div class="w-20 h-20 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mb-6 mx-auto animate-rotate-3d">
+                            <i class="fas fa-car text-primary text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 font-heading">Car Buying</h3>
+                        <p class="text-grey-600 mb-4">
+                            Find your perfect car from our extensive inventory of verified vehicles.
+                        </p>
+                        <a href="#" class="text-primary font-semibold hover:text-blue-700 transition-colors duration-300">
+                            Learn More
+                        </a>
+                    </div>
+                    
+                    <!-- Service 2 -->
+                    <div class="text-center p-8 rounded-lg bg-white card-hover hover-3d" style="animation-delay: 0.1s;">
+                        <div class="w-20 h-20 bg-success bg-opacity-10 rounded-full flex items-center justify-center mb-6 mx-auto animate-rotate-3d" style="animation-delay: 1s;">
+                            <i class="fas fa-money-bill-wave text-success text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 font-heading">Car Selling</h3>
+                        <p class="text-grey-600 mb-4">
+                            Get the best price for your car with our hassle-free selling process.
+                        </p>
+                        <a href="#" class="text-primary font-semibold hover:text-blue-700 transition-colors duration-300">
+                            Learn More
+                        </a>
+                    </div>
+                    
+                    <!-- Service 3 -->
+                    <div class="text-center p-8 rounded-lg bg-white card-hover hover-3d" style="animation-delay: 0.2s;">
+                        <div class="w-20 h-20 bg-warning bg-opacity-10 rounded-full flex items-center justify-center mb-6 mx-auto animate-rotate-3d" style="animation-delay: 2s;">
+                            <i class="fas fa-exchange-alt text-warning text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 font-heading">Car Trading</h3>
+                        <p class="text-grey-600 mb-4">
+                            Trade in your current vehicle for a newer model with ease.
+                        </p>
+                        <a href="#" class="text-primary font-semibold hover:text-blue-700 transition-colors duration-300">
+                            Learn More
+                        </a>
+                    </div>
+                    
+                    <!-- Service 4 -->
+                    <div class="text-center p-8 rounded-lg bg-white card-hover hover-3d" style="animation-delay: 0.3s;">
+                        <div class="w-20 h-20 bg-secondary bg-opacity-10 rounded-full flex items-center justify-center mb-6 mx-auto animate-rotate-3d" style="animation-delay: 3s;">
+                            <i class="fas fa-file-contract text-secondary text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 font-heading">Financing</h3>
+                        <p class="text-grey-600 mb-4">
+                            Get competitive financing options with our trusted banking partners.
+                        </p>
+                        <a href="#" class="text-primary font-semibold hover:text-blue-700 transition-colors duration-300">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="py-20 blue-section">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 font-heading animate-slide-up">What Our Customers Say</h2>
+                    <p class="text-grey-600 max-w-2xl mx-auto animate-slide-up" style="animation-delay: 0.1s;">
+                        Join thousands of satisfied customers who found their dream car with us
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8 stagger-animation">
+                    <!-- Testimonial 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-md card-hover">
+                        <div class="flex items-center mb-6">
+                            <img 
+                                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" 
+                                alt="John Smith" 
+                                class="w-16 h-16 rounded-full object-cover mr-4"
+                                loading="lazy"
+                            />
+                            <div>
+                                <h4 class="font-bold">Michael Johnson</h4>
+                                <p class="text-grey-500 text-sm">Bought BMW M5</p>
+                                <div class="flex text-yellow-400 mt-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-grey-600 italic">
+                            "John and his team made the entire process seamless! Found my dream car and got it delivered within a week. Highly recommended!"
+                        </p>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-md card-hover" style="animation-delay: 0.1s;">
+                        <div class="flex items-center mb-6">
+                            <img 
+                                src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" 
+                                alt="Sarah Johnson" 
+                                class="w-16 h-16 rounded-full object-cover mr-4"
+                                loading="lazy"
+                            />
+                            <div>
+                                <h4 class="font-bold">Sarah Williams</h4>
+                                <p class="text-grey-500 text-sm">Sold Toyota Camry</p>
+                                <div class="flex text-yellow-400 mt-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-grey-600 italic">
+                            "Sold my car for $2,000 more than other dealers offered. John was professional and efficient throughout the process."
+                        </p>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="bg-white p-8 rounded-lg shadow-md card-hover" style="animation-delay: 0.2s;">
+                        <div class="flex items-center mb-6">
+                            <img 
+                                src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" 
+                                alt="Michael Chen" 
+                                class="w-16 h-16 rounded-full object-cover mr-4"
+                                loading="lazy"
+                            />
+                            <div>
+                                <h4 class="font-bold">Robert Chen</h4>
+                                <p class="text-grey-500 text-sm">Traded for Tesla Model 3</p>
+                                <div class="flex text-yellow-400 mt-1">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-grey-600 italic">
+                            "Traded my old car for a Tesla Model 3. John's financing options were great and the paperwork was handled perfectly."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="py-20 grey-section">
+            <div class="container mx-auto px-4">
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div class="animate-slide-left">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-6 font-heading">Contact Us</h2>
+                        <p class="text-grey-600 mb-8">
+                            Have questions about buying, selling, or trading? Our team is here to help you every step of the way.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="bg-primary bg-opacity-10 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Visit Our Showroom</h4>
+                                    <p class="text-grey-600">123 Auto Trade Street<br>Los Angeles, CA 90001</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-success bg-opacity-10 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-phone text-success text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Call Us</h4>
+                                    <p class="text-grey-600">+1 (555) 123-4567<br>Mon-Sat: 9am-8pm, Sun: 10am-6pm</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="bg-warning bg-opacity-10 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-envelope text-warning text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold mb-1">Email Us</h4>
+                                    <p class="text-grey-600">info@autotradehub.com<br>john@autotradehub.com</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media -->
+                        <div class="mt-12">
+                            <h4 class="font-bold mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-12 h-12 bg-grey-100 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 hover:scale-110">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-grey-100 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 hover:scale-110">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-grey-100 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 hover:scale-110">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-grey-100 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-all duration-300 hover:scale-110">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Form -->
+                    <div class="bg-white p-8 rounded-lg shadow-md card-hover animate-slide-right">
+                        <h3 class="text-2xl font-bold mb-6 font-heading">Send us a Message</h3>
+                        <form id="contactForm" class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-grey-700 mb-2">First Name</label>
+                                    <input 
+                                        type="text" 
+                                        class="w-full px-4 py-3 rounded-lg border border-grey-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 transition-all duration-300"
+                                        placeholder="John"
+                                        required
+                                    />
+                                </div>
+                                <div>
+                                    <label class="block text-grey-700 mb-2">Last Name</label>
+                                    <input 
+                                        type="text" 
+                                        class="w-full px-4 py-3 rounded-lg border border-grey-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 transition-all duration-300"
+                                        placeholder="Doe"
+                                        required
+                                    />
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-grey-700 mb-2">Email Address</label>
+                                <input 
+                                    type="email" 
+                                    class="w-full px-4 py-3 rounded-lg border border-grey-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 transition-all duration-300"
+                                    placeholder="john@example.com"
+                                    required
+                                />
+                            </div>
+                            
+                            <div>
+                                <label class="block text-grey-700 mb-2">Phone Number</label>
+                                <input 
+                                    type="tel" 
+                                    class="w-full px-4 py-3 rounded-lg border border-grey-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 transition-all duration-300"
+                                    placeholder="+1 (555) 123-4567"
+                                />
+                            </div>
+                            
+                            <div>
+                                <label class="block text-grey-700 mb-2">Message</label>
+                                <textarea 
+                                    rows="4"
+                                    class="w-full px-4 py-3 rounded-lg border border-grey-300 focus:border-primary focus:ring-2 focus:ring-primary focus:ring-opacity-20 transition-all duration-300"
+                                    placeholder="How can we help you?"
+                                    required
+                                ></textarea>
+                            </div>
+                            
+                            <button 
+                                type="submit"
+                                class="w-full bg-primary text-white px-6 py-4 rounded-lg hover:bg-blue-700 transition-all duration-300 font-semibold text-lg hover:scale-105"
+                            >
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-grey-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="animate-fade-in">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-car text-primary text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold">Auto<span class="text-primary">Trade</span>Hub</span>
+                    </div>
+                    <p class="text-grey-400 mb-6">
+                        Founded and managed by <span class="text-white font-semibold">John Smith</span>. Your trusted partner for buying, selling, and trading cars online since 2010.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div class="animate-fade-in" style="animation-delay: 0.1s;">
+                    <h4 class="text-lg font-bold mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-grey-400 hover:text-white transition-all duration-300 hover:pl-2">Home</a></li>
+                        <li><a href="#inventory" class="text-grey-400 hover:text-white transition-all duration-300 hover:pl-2">Browse Cars</a></li>
+                        <li><a href="#sell-car" class="text-grey-400 hover:text-white transition-all duration-300 hover:pl-2">Sell Your Car</a></li>
+                        <li><a href="#services" class="text-grey-400 hover:text-white transition-all duration-300 hover:pl-2">Services</a></li>
+                        <li><a href="#about" class="text-grey-400 hover:text-white transition-all duration-300 hover:pl-2">About</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Brands -->
+                <div class="animate-fade-in" style="animation-delay: 0.2s;">
+                    <h4 class="text-lg font-bold mb-6">Popular Brands</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-grey-400 hover:text-white transition-all duration-300 hover:pl-2">Toyota</a></li>
+                        <li><a href="#" class="text-grey-400 hover:text-white transition-all duration-300 hover:pl-2">Honda</a></li>
+                        <li><a href="#" class="text-grey-400 hover:text-white transition-all duration-300 hover:pl-2">BMW</a></li>
+                        <li><a href="#" class="text-grey-400 hover:text-white transition-all duration-300 hover:pl-2">Mercedes</a></li>
+                        <li><a href="#" class="text-grey-400 hover:text-white transition-all duration-300 hover:pl-2">Tesla</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div class="animate-fade-in" style="animation-delay: 0.3s;">
+                    <h4 class="text-lg font-bold mb-6">Stay Updated</h4>
+                    <p class="text-grey-400 mb-4">Get the latest car deals and news delivered to your inbox.</p>
+                    <div class="flex">
+                        <input 
+                            type="email" 
+                            placeholder="Your email"
+                            class="flex-grow px-4 py-2 rounded-l-lg text-grey-800 focus:outline-none focus:ring-2 focus:ring-primary"
+                        />
+                        <button class="bg-primary px-4 py-2 rounded-r-lg hover:bg-blue-700 transition-all duration-300 hover:scale-105">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-grey-700 mt-12 pt-8 text-center text-grey-400 animate-fade-in" style="animation-delay: 0.4s;">
+                <p>&copy; 2024 AutoTradeHub. All rights reserved. | Founded by <span class="text-white font-semibold">John Smith</span></p>
+                <p class="mt-2 text-sm">Dealer License #: ABC123456 | <a href="#" class="hover:text-white transition-colors duration-300">Privacy Policy</a> | <a href="#" class="hover:text-white transition-colors duration-300">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 w-12 h-12 bg-primary text-white rounded-full shadow-lg hover:bg-blue-700 transition-all duration-300 opacity-0 invisible hover:scale-110 active:scale-95">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Chat Widget -->
+    <div id="chatWidget" class="fixed bottom-24 right-8 w-16 h-16 bg-primary text-white rounded-full shadow-lg flex items-center justify-center cursor-pointer hover:scale-110 transition-transform duration-300 animate-bounce-in">
+        <i class="fas fa-comments text-2xl"></i>
+    </div>
+    
+    <script>
+        // Define data at the beginning
+        const featuredCars = [
+            {
+                "id": 1,
+                "make": "BMW",
+                "model": "M5 Competition",
+                "year": 2023,
+                "price": 89999,
+                "mileage": 5000,
+                "fuelType": "Petrol",
+                "transmission": "Automatic",
+                "horsepower": 617,
+                "drivetrain": "AWD",
+                "image": "https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                "featured": true
+            },
+            {
+                "id": 2,
+                "make": "Tesla",
+                "model": "Model S Plaid",
+                "year": 2022,
+                "price": 109999,
+                "mileage": 12000,
+                "fuelType": "Electric",
+                "transmission": "Automatic",
+                "horsepower": 1020,
+                "range": 396,
+                "image": "https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                "featured": true
+            },
+            {
+                "id": 3,
+                "make": "Toyota",
+                "model": "Land Cruiser",
+                "year": 2021,
+                "price": 64999,
+                "mileage": 25000,
+                "fuelType": "Diesel",
+                "transmission": "Automatic",
+                "horsepower": 381,
+                "drivetrain": "4x4",
+                "image": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                "featured": true
+            },
+            {
+                "id": 4,
+                "make": "Mercedes",
+                "model": "G-Class",
+                "year": 2022,
+                "price": 129999,
+                "mileage": 8500,
+                "fuelType": "Petrol",
+                "transmission": "Automatic",
+                "horsepower": 577,
+                "drivetrain": "4x4",
+                "image": "https://images.unsplash.com/photo-1563720223485-8d6d5c5c8c8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                "featured": true
+            },
+            {
+                "id": 5,
+                "make": "Porsche",
+                "model": "911 Turbo S",
+                "year": 2023,
+                "price": 189999,
+                "mileage": 3200,
+                "fuelType": "Petrol",
+                "transmission": "Automatic",
+                "horsepower": 640,
+                "acceleration": "2.6s 0-60",
+                "image": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                "featured": true
+            },
+            {
+                "id": 6,
+                "make": "Audi",
+                "model": "e-tron GT",
+                "year": 2023,
+                "price": 104999,
+                "mileage": 6800,
+                "fuelType": "Electric",
+                "transmission": "Automatic",
+                "horsepower": 522,
+                "range": 238,
+                "image": "https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80",
+                "featured": true
+            }
+        ];
+        
+        const services = [
+            {
+                "id": 1,
+                "title": "Car Buying",
+                "description": "Find your perfect car from our extensive inventory of verified vehicles.",
+                "icon": "fas fa-car",
+                "color": "primary"
+            },
+            {
+                "id": 2,
+                "title": "Car Selling",
+                "description": "Get the best price for your car with our hassle-free selling process.",
+                "icon": "fas fa-money-bill-wave",
+                "color": "success"
+            },
+            {
+                "id": 3,
+                "title": "Car Trading",
+                "description": "Trade in your current vehicle for a newer model with ease.",
+                "icon": "fas fa-exchange-alt",
+                "color": "warning"
+            },
+            {
+                "id": 4,
+                "title": "Financing",
+                "description": "Get competitive financing options with our trusted banking partners.",
+                "icon": "fas fa-file-contract",
+                "color": "secondary"
+            }
+        ];
+        
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenuButton.classList.toggle('rotate-90');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (event) => {
+            if (!mobileMenu.contains(event.target) && !mobileMenuButton.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+                mobileMenuButton.classList.remove('rotate-90');
+            }
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuButton.classList.remove('rotate-90');
+                }
+            });
+        });
+        
+        // Back to top button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Animated counter for stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('.animate-count');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    if (current < target) {
+                        current += increment;
+                        counter.textContent = Math.floor(current);
+                        setTimeout(updateCounter, 20);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('animate-count')) {
+                        animateCounters();
+                    }
+                    entry.target.classList.add('animate-fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all sections and elements with animation classes
+        document.querySelectorAll('section, .animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+        
+        // Button handlers
+        function handleLogin() {
+            showModal('Login / Register', `
+                <div class="space-y-4">
+                    <input type="email" placeholder="Email Address" class="w-full px-4 py-2 border rounded-lg">
+                    <input type="password" placeholder="Password" class="w-full px-4 py-2 border rounded-lg">
+                    <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                        Sign In
+                    </button>
+                    <p class="text-center text-grey-600">or</p>
+                    <button class="w-full bg-grey-100 text-grey-800 py-2 rounded-lg hover:bg-grey-200 transition-colors duration-300">
+                        Create New Account
+                    </button>
+                </div>
+            `);
+        }
+        
+        function handleWishlist() {
+            showModal('Your Wishlist', `
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between p-4 bg-grey-50 rounded-lg">
+                        <div class="flex items-center">
+                            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=80&q=80" alt="BMW M5" class="w-16 h-12 object-cover rounded mr-4">
+                            <div>
+                                <h4 class="font-bold">BMW M5 Competition</h4>
+                                <p class="text-grey-600 text-sm">$89,999</p>
+                            </div>
+                        </div>
+                        <button onclick="removeFromWishlist(this)" class="text-red-500 hover:text-red-700">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between p-4 bg-grey-50 rounded-lg">
+                        <div class="flex items-center">
+                            <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=80&q=80" alt="Tesla Model S" class="w-16 h-12 object-cover rounded mr-4">
+                            <div>
+                                <h4 class="font-bold">Tesla Model S Plaid</h4>
+                                <p class="text-grey-600 text-sm">$109,999</p>
+                            </div>
+                        </div>
+                        <button onclick="removeFromWishlist(this)" class="text-red-500 hover:text-red-700">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                        View All Saved Cars
+                    </button>
+                </div>
+            `);
+        }
+        
+        function handleGetStarted() {
+            showModal('List Your Car', `
+                <div class="space-y-4">
+                    <p class="text-grey-600">Get started by providing basic information about your car.</p>
+                    <input type="text" placeholder="Car Make & Model" class="w-full px-4 py-2 border rounded-lg">
+                    <input type="number" placeholder="Year" class="w-full px-4 py-2 border rounded-lg">
+                    <input type="number" placeholder="Mileage" class="w-full px-4 py-2 border rounded-lg">
+                    <button onclick="startListingProcess()" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                        Continue to Photos
+                    </button>
+                </div>
+            `);
+        }
+        
+        function viewCarDetails(carId) {
+            const car = featuredCars.find(c => c.id === carId);
+            if (car) {
+                showModal(car.make + ' ' + car.model, `
+                    <div class="space-y-4">
+                        <img src="${car.image}" alt="${car.make} ${car.model}" class="w-full h-48 object-cover rounded-lg">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="text-center p-3 bg-grey-50 rounded-lg">
+                                <p class="text-sm text-grey-600">Year</p>
+                                <p class="font-bold">${car.year}</p>
+                            </div>
+                            <div class="text-center p-3 bg-grey-50 rounded-lg">
+                                <p class="text-sm text-grey-600">Mileage</p>
+                                <p class="font-bold">${car.mileage.toLocaleString()} mi</p>
+                            </div>
+                            <div class="text-center p-3 bg-grey-50 rounded-lg">
+                                <p class="text-sm text-grey-600">Fuel Type</p>
+                                <p class="font-bold">${car.fuelType}</p>
+                            </div>
+                            <div class="text-center p-3 bg-grey-50 rounded-lg">
+                                <p class="text-sm text-grey-600">Transmission</p>
+                                <p class="font-bold">${car.transmission}</p>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-3xl font-bold text-primary">$${car.price.toLocaleString()}</p>
+                        </div>
+                        <button onclick="scheduleTestDrive(${carId})" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                            <i class="fas fa-calendar-alt mr-2"></i> Schedule Test Drive
+                        </button>
+                        <button onclick="contactSeller(${carId})" class="w-full bg-grey-100 text-grey-800 py-3 rounded-lg hover:bg-grey-200 transition-colors duration-300">
+                            <i class="fas fa-envelope mr-2"></i> Contact Seller
+                        </button>
+                    </div>
+                `);
+            }
+        }
+        
+        function viewAllCars() {
+            showNotification('Loading all available cars...', 'info');
+            setTimeout(() => {
+                window.location.href = '#inventory';
+            }, 1000);
+        }
+        
+        function startSelling() {
+            showModal('Start Selling Your Car', `
+                <div class="space-y-4">
+                    <p class="text-grey-600">Follow these simple steps to sell your car:</p>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center mr-3">1</div>
+                            <span>Get instant valuation</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center mr-3">2</div>
+                            <span>Schedule inspection</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center mr-3">3</div>
+                            <span>Receive offer</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center mr-3">4</div>
+                            <span>Get paid</span>
+                        </div>
+                    </div>
+                    <button onclick="handleGetStarted()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                        Start Now
+                    </button>
+                </div>
+            `);
+        }
+        
+        function toggleWishlist(button) {
+            const icon = button.querySelector('i');
+            if (icon.classList.contains('text-grey-400')) {
+                icon.classList.remove('text-grey-400');
+                icon.classList.add('text-primary');
+                showNotification('Added to wishlist!', 'success');
+            } else {
+                icon.classList.remove('text-primary');
+                icon.classList.add('text-grey-400');
+                showNotification('Removed from wishlist', 'info');
+            }
+        }
+        
+        function removeFromWishlist(button) {
+            const item = button.closest('.flex.items-center');
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(100%)';
+            setTimeout(() => {
+                item.remove();
+                showNotification('Item removed from wishlist', 'info');
+            }, 300);
+        }
+        
+        function scheduleTestDrive(carId) {
+            showModal('Schedule Test Drive', `
+                <div class="space-y-4">
+                    <input type="text" placeholder="Full Name" class="w-full px-4 py-2 border rounded-lg">
+                    <input type="tel" placeholder="Phone Number" class="w-full px-4 py-2 border rounded-lg">
+                    <input type="email" placeholder="Email Address" class="w-full px-4 py-2 border rounded-lg">
+                    <input type="datetime-local" class="w-full px-4 py-2 border rounded-lg">
+                    <button onclick="confirmTestDrive()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                        Confirm Test Drive
+                    </button>
+                </div>
+            `);
+        }
+        
+        function contactSeller(carId) {
+            showModal('Contact Seller', `
+                <div class="space-y-4">
+                    <textarea placeholder="Your message to the seller..." rows="4" class="w-full px-4 py-2 border rounded-lg"></textarea>
+                    <input type="tel" placeholder="Your phone number" class="w-full px-4 py-2 border rounded-lg">
+                    <button onclick="sendMessageToSeller()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                        Send Message
+                    </button>
+                </div>
+            `);
+        }
+        
+        function startListingProcess() {
+            showModal('Upload Photos', `
+                <div class="space-y-4">
+                    <p class="text-grey-600">Upload clear photos of your car from different angles.</p>
+                    <div class="border-2 border-dashed border-grey-300 rounded-lg p-8 text-center">
+                        <i class="fas fa-cloud-upload-alt text-4xl text-grey-400 mb-4"></i>
+                        <p class="text-grey-600">Drag & drop photos here or click to browse</p>
+                        <input type="file" multiple accept="image/*" class="hidden" id="carPhotos">
+                        <button onclick="document.getElementById('carPhotos').click()" class="mt-4 bg-grey-100 text-grey-800 px-4 py-2 rounded-lg hover:bg-grey-200 transition-colors duration-300">
+                            Browse Files
+                        </button>
+                    </div>
+                    <button onclick="completeListing()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                        Complete Listing
+                    </button>
+                </div>
+            `);
+        }
+        
+        function completeListing() {
+            showNotification('Your car listing has been submitted successfully!', 'success');
+            closeModal();
+        }
+        
+        function confirmTestDrive() {
+            showNotification('Test drive scheduled successfully! We will contact you shortly.', 'success');
+            closeModal();
+        }
+        
+        function sendMessageToSeller() {
+            showNotification('Message sent to seller! They will contact you soon.', 'success');
+            closeModal();
+        }
+        
+        function viewOwnerProfile() {
+            showModal('John Smith - Founder & CEO', `
+                <div class="space-y-4">
+                    <div class="text-center">
+                        <div class="w-32 h-32 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-user text-primary text-5xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold">John Smith</h3>
+                        <p class="text-grey-600">Founder & CEO of AutoTradeHub</p>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-briefcase text-primary mr-3"></i>
+                            <span>15+ years automotive experience</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-graduation-cap text-primary mr-3"></i>
+                            <span>MBA in Business Management</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-award text-primary mr-3"></i>
+                            <span>Multiple industry awards</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-users text-primary mr-3"></i>
+                            <span>50,000+ satisfied customers</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-grey-600">
+                        John founded AutoTradeHub in 2010 with a vision to create a transparent and customer-focused car trading platform. His expertise and dedication have made AutoTradeHub one of the most trusted names in the industry.
+                    </p>
+                    
+                    <button onclick="contactOwner()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                        <i class="fas fa-envelope mr-2"></i> Contact John Directly
+                    </button>
+                </div>
+            `);
+        }
+        
+        function contactOwner() {
+            showModal('Contact John Smith', `
+                <div class="space-y-4">
+                    <p class="text-grey-600">Send a direct message to John Smith, Founder & CEO of AutoTradeHub.</p>
+                    <textarea placeholder="Your message to John..." rows="4" class="w-full px-4 py-2 border rounded-lg"></textarea>
+                    <input type="email" placeholder="Your email address" class="w-full px-4 py-2 border rounded-lg">
+                    <button onclick="sendMessageToOwner()" class="w-full bg-primary text-white py-3 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                        Send Message to John
+                    </button>
+                </div>
+            `);
+        }
+        
+        function sendMessageToOwner() {
+            showNotification('Message sent to John Smith! He will respond personally.', 'success');
+            closeModal();
+        }
+        
+        // Modal system
+        function showModal(title, content) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50 animate-fade-in';
+            modal.innerHTML = `
+                <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4 animate-scale-up">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">${title}</h3>
+                        <button onclick="closeModal(this)" class="text-grey-400 hover:text-grey-600">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    ${content}
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+        
+        function closeModal(btn) {
+            const modal = btn ? btn.closest('.fixed') : document.querySelector('.fixed.bg-black\\/50');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 animate-slide-left ${type === 'success' ? 'bg-success' : 'bg-primary'} text-white`;
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-info-circle'} mr-2"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.add('opacity-0', 'transition-opacity', 'duration-300');
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }, 3000);
+        }
+        
+        // Chat widget
+        const chatWidget = document.getElementById('chatWidget');
+        chatWidget.addEventListener('click', () => {
+            showModal('Live Chat Support', `
+                <div class="space-y-4">
+                    <div class="h-64 overflow-y-auto space-y-4">
+                        <div class="bg-grey-100 p-3 rounded-lg max-w-xs">
+                            <p>Hello! How can I help you today?</p>
+                            <span class="text-xs text-grey-500">Support Agent • Just now</span>
+                        </div>
+                    </div>
+                    <div class="flex">
+                        <input type="text" placeholder="Type your message..." class="flex-grow px-4 py-2 border rounded-l-lg">
+                        <button class="bg-primary text-white px-4 py-2 rounded-r-lg hover:bg-blue-700 transition-colors duration-300">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            `);
+        });
+        
+        // Form submissions
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                showNotification('Form submitted successfully!', 'success');
+                this.reset();
+            });
+        });
+        
+        // Initialize animations on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add hover effects to cards
+            document.querySelectorAll('.card-hover').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-10px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Add scroll progress indicator
+            const progressBar = document.createElement('div');
+            progressBar.className = 'fixed top-0 left-0 h-1 bg-gradient-to-r from-primary to-secondary z-50';
+            progressBar.style.width = '0%';
+            document.body.appendChild(progressBar);
+            
+            window.addEventListener('scroll', () => {
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + '%';
+            });
+            
+            // Lazy load images
+            const images = document.querySelectorAll('img[loading="lazy"]');
+            const imageObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src || img.src;
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+            
+            images.forEach(img => imageObserver.observe(img));
+        });
+    </script>
+</body>
+</html>
